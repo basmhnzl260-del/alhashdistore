@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALHASHDI STORE GEMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#09090d;
+  --bg-2:#12121a;
+  --card:rgba(24,24,34,0.82);
+  --card-hover:rgba(34,34,48,0.96);
+  --border:rgba(255,255,255,0.09);
+  --accent:#e11d2a;
+  --accent-2:#ff4d58;
+  --gold:#f5c451;
+  --text:#f8f8fc;
+  --muted:#a4a4b8;
+  --glow:0 12px 34px rgba(225,29,42,0.22);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 85% 5%, rgba(225,29,42,0.18), transparent 42%),
+    radial-gradient(circle at 12% 25%, rgba(245,196,81,0.08), transparent 38%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color:var(--text);
+  font-family:'Cairo',Arial,sans-serif;
+}
+header{
+  position:relative;
+  padding:32px 18px 26px;
+  text-align:center;
+  background:linear-gradient(180deg, rgba(28,28,40,0.95) 0%, rgba(16,16,24,0.92) 100%);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 30px rgba(0,0,0,0.45);
+}
+header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:10%;
+  right:10%;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--accent-2), var(--gold), var(--accent-2), transparent);
+}
+.badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.4px;
+  color:var(--gold);
+  background:rgba(245,196,81,0.1);
+  border:1px solid rgba(245,196,81,0.28);
+  margin-bottom:10px;
+}
+h1{
+  margin:0;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:0.6px;
+  background:linear-gradient(90deg, #ffffff 0%, #ff757e 55%, var(--gold) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+header p{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  font-weight:600;
+}
+main{
+  max-width:660px;
+  margin:24px auto 40px;
+  padding:0 16px;
+}
+h2{
+  margin:0 0 16px;
+  font-size:20px;
+  font-weight:800;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+h2::before{
+  content:"";
+  width:5px;
+  height:22px;
+  border-radius:6px;
+  background:linear-gradient(180deg, var(--accent-2), var(--gold));
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+button,.tile{
+  font-family:'Cairo',Arial,sans-serif;
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px 18px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover,.tile:hover{
+  transform:translateY(-2px);
+  background:var(--card-hover);
+  border-color:rgba(255,77,88,0.65);
+  box-shadow:var(--glow);
+}
+button:active,.tile:active{
+  transform:translateY(0);
+}
+.tile{
+  min-height:96px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.tile::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, rgba(255,77,88,0.55), transparent);
+  opacity:0;
+  transition:opacity 0.2s ease;
+}
+.tile:hover::before{
+  opacity:1;
+}
+.tile-icon{
+  font-size:22px;
+  line-height:1;
+}
+.panel{
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px 20px;
+  margin-top:18px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.4);
+  animation:fadeIn 0.24s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+input,select,textarea{
+  font-family:'Cairo',Arial,sans-serif;
+  width:100%;
+  padding:13px 14px;
+  margin:7px 0 15px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(10,10,16,0.85);
+  color:#fff;
+  font-size:15px;
+  outline:none;
+  transition:border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent-2);
+  box-shadow:0 0 0 3px rgba(225,29,42,0.18);
+}
+label{
+  display:block;
+  color:#e8e8f2;
+  font-size:14px;
+  font-weight:700;
+}
+.primary{
+  background:linear-gradient(135deg, var(--accent) 0%, #9f0d17 100%);
+  border:1px solid rgba(255,120,130,0.35);
+  width:100%;
+  font-weight:800;
+  font-size:16px;
+  padding:15px 18px;
+  box-shadow:0 10px 24px rgba(200,23,32,0.32);
+}
+.primary:hover{
+  background:linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+  box-shadow:0 14px 30px rgba(225,29,42,0.45);
+}
+.admin-trigger{
+  width:100%;
+  background:linear-gradient(135deg, rgba(245,196,81,0.12), rgba(255,255,255,0.03));
+  border-color:rgba(245,196,81,0.28);
+  color:#ffe59e;
+}
+.admin-trigger:hover{
+  border-color:var(--gold);
+  box-shadow:0 10px 26px rgba(245,196,81,0.16);
+}
+.hidden{display:none}
+.muted{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:20px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.03);
+  border:1px dashed rgba(255,255,255,0.1);
+}
+.back{
+  margin:14px 0 0;
+  width:100%;
+  background:rgba(255,255,255,0.06);
+  border-color:rgba(255,255,255,0.12);
+  color:#d8d8e6;
+  font-size:15px;
+}
+.back:hover{
+  background:rgba(255,255,255,0.11);
+  border-color:rgba(255,255,255,0.28);
+  box-shadow:none;
+}
+#saved{
+  color:#6ee7b7;
+  font-weight:700;
+  margin-top:8px;
+}
+@media (max-width:460px){
+  .grid{gap:10px}
+  h1{font-size:23px}
+  .tile{padding:14px 10px;font-size:15px;min-height:90px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">PREMIUM DIGITAL STORE</div>
+  <h1>ALHASHDI STORE GEMS</h1>
+  <p>متجر الخدمات الرقمية</p>
+</header>
+<main>
+<section id="home">
+  <h2>اختر الخدمة</h2>
+  <div class="grid">
+    <button class="tile" onclick="show('sell')"><span class="tile-icon">💎</span><span>بيع حساب PUBG</span></button>
+    <button class="tile" onclick="show('buy')"><span class="tile-icon">🎯</span><span>طلب حساب PUBG</span></button>
+    <button class="tile" onclick="show('tiktok')"><span class="tile-icon">🎵</span><span>حساب TikTok</span></button>
+    <button class="tile" onclick="show('facebook')"><span class="tile-icon">📘</span><span>حساب Facebook</span></button>
+    <button class="tile" onclick="show('instagram')"><span class="tile-icon">📸</span><span>حساب Instagram</span></button>
+    <button class="tile" onclick="show('uc')"><span class="tile-icon">🔥</span><span>شراء شدات PUBG</span></button>
+  </div>
+  <div class="panel"><button class="admin-trigger" onclick="show('admin')">🔐 دخول لوحة المدير</button></div>
+</section>
+
+<section id="sell" class="panel hidden">
+  <h2>طلب بيع حساب PUBG</h2>
+  <form onsubmit="send(event,'بيع حساب PUBG')">
+    <label>رقم الهاتف *</label>
+    <input name="phone" required type="tel">
+    <label>وصف الحساب والسعر المطلوب</label>
+    <textarea name="details" required></textarea>
+    <button class="primary">إرسال الطلب عبر واتساب</button>
+  </form>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<section id="buy" class="panel hidden">
+  <h2>طلب شراء حساب PUBG</h2>
+  <form onsubmit="send(event,'شراء حساب PUBG')">
+    <label>رقم الهاتف *</label>
+    <input name="phone" required type="tel">
+    <label>ما مواصفات الحساب الذي تبحث عنه؟</label>
+    <textarea name="details" required></textarea>
+    <button class="primary">إرسال الطلب عبر واتساب</button>
+  </form>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<section id="tiktok" class="panel hidden">
+  <h2>طلب متعلق بحساب TikTok</h2>
+  <form onsubmit="send(event,'TikTok')">
+    <label>رقم الهاتف *</label>
+    <input name="phone" required type="tel">
+    <label>التفاصيل</label>
+    <textarea name="details" required></textarea>
+    <button class="primary">إرسال عبر واتساب</button>
+  </form>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<section id="facebook" class="panel hidden">
+  <h2>طلب متعلق بحساب Facebook</h2>
+  <form onsubmit="send(event,'Facebook')">
+    <label>رقم الهاتف *</label>
+    <input name="phone" required type="tel">
+    <label>التفاصيل</label>
+    <textarea name="details" required></textarea>
+    <button class="primary">إرسال عبر واتساب</button>
+  </form>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<section id="instagram" class="panel hidden">
+  <h2>طلب متعلق بحساب Instagram</h2>
+  <form onsubmit="send(event,'Instagram')">
+    <label>رقم الهاتف *</label>
+    <input name="phone" required type="tel">
+    <label>التفاصيل</label>
+    <textarea name="details" required></textarea>
+    <button class="primary">إرسال عبر واتساب</button>
+  </form>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<section id="uc" class="panel hidden">
+  <h2>شراء شدات PUBG</h2>
+  <form onsubmit="send(event,'شراء شدات PUBG')">
+    <label>اسم اللاعب</label>
+    <input name="player" required>
+    <label>رقم اللاعب ID</label>
+    <input name="playerid" required>
+    <label>رقم الهاتف *</label>
+    <input name="phone" required type="tel">
+    <label>الباقة</label>
+    <select name="package">
+      <option>60 UC</option>
+      <option>325 UC</option>
+      <option>660 UC</option>
+      <option>1800 UC</option>
+      <option>3850 UC</option>
+      <option>8100 UC</option>
+    </select>
+    <label>العملة</label>
+    <select name="currency">
+      <option>ريال يمني</option>
+      <option>ريال سعودي</option>
+      <option>دولار أمريكي</option>
+    </select>
+    <button class="primary">إرسال الطلب عبر واتساب</button>
+  </form>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<section id="admin" class="panel hidden">
+  <h2>لوحة المدير التجريبية</h2>
+  <label>رمز الدخول التجريبي</label>
+  <input id="pin" type="password" placeholder="رمز الدخول">
+  <button onclick="login()">دخول</button>
+  <div id="adminarea" class="hidden">
+    <p>هذه نسخة محلية تجريبية. الأسعار والطلبات لا تُشارك بين الأجهزة ولا تمثل نظام إدارة آمن.</p>
+    <label>سعر 60 UC</label>
+    <input id="price60" placeholder="أدخل السعر">
+    <button onclick="savePrice()">حفظ السعر على هذا الجهاز</button>
+    <p id="saved"></p>
+  </div>
+  <button type="button" class="back exit-dashboard" onclick="show('home')">خروج إلى لوحة الاختيارات</button>
+</section>
+
+<p class="muted">تنبيه: لا ترسل كلمة مرور أو رمز تحقق لأي شخص. استخدم الموقع لطلبات الاستفسار فقط.</p>
+</main>
+
+<script>
+function show(id, push=true){
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if(push){
+    try{history.pushState({section:id},'','#'+id);}catch(e){}
+  }
+}
+window.addEventListener('popstate',function(e){
+  var target=(e.state&&e.state.section)?e.state.section:(location.hash?location.hash.slice(1):'home');
+  if(!document.getElementById(target))target='home';
+  show(target,false);
+});
+try{history.replaceState({section:'home'},'','#home');}catch(e){}
+function send(e,service){
+  e.preventDefault();
+  let d=new FormData(e.target);
+  window.open('https://wa.me/967775776642?text='+encodeURIComponent('طلب جديد: '+service+'\n'+[...d.entries()].map(x=>x[0]+': '+x[1]).join('\n')), '_blank');
+}
+function login(){
+  if(document.getElementById('pin').value==='2468'){
+    document.getElementById('adminarea').classList.remove('hidden');
+  }else{
+    alert('رمز الدخول غير صحيح');
+  }
+}
+function savePrice(){
+  localStorage.setItem('price60',document.getElementById('price60').value);
+  document.getElementById('saved').textContent='تم الحفظ على هذا الجهاز فقط';
+}
+document.getElementById('price60').value=localStorage.getItem('price60')||'';
+</script>
+</body>
+</html>
